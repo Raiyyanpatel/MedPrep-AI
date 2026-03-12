@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedPrep AI — Hospital Preparation Assistant</title>
+    <meta name="description" content="AI-powered multi-agent assistant to help patients prepare for hospitalisation. Get answers about admission, surgery prep, discharge, and follow-up care.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated background blobs -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                            <rect x="4" y="10" width="20" height="8" rx="2" fill="white" opacity="0.9"/>
+                            <rect x="10" y="4" width="8" height="20" rx="2" fill="white" opacity="0.9"/>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <h1>MedPrep AI</h1>
+                        <span>Multi-Agent Assistant</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>🤖 Active Agents</h3>
+                <div class="agent-list">
+                    <div class="agent-card" data-agent="supervisor">
+                        <div class="agent-dot" style="background: #A78BFA;"></div>
+                        <div class="agent-info">
+                            <span class="agent-name">Supervisor</span>
+                            <span class="agent-role">Query Router</span>
+                        </div>
+                        <div class="agent-status active"></div>
+                    </div>
+                    <div class="agent-card" data-agent="admission">
+                        <div class="agent-dot" style="background: #6C63FF;"></div>
+                        <div class="agent-info">
+                            <span class="agent-name">Admission</span>
+                            <span class="agent-role">Documents & Registration</span>
+                        </div>
+                        <div class="agent-status"></div>
+                    </div>
+                    <div class="agent-card" data-agent="surgery">
+                        <div class="agent-dot" style="background: #FF6584;"></div>
+                        <div class="agent-info">
+                            <span class="agent-name">Surgery Prep</span>
+                            <span class="agent-role">Pre-op Instructions</span>
+                        </div>
+                        <div class="agent-status"></div>
+                    </div>
+                    <div class="agent-card" data-agent="discharge">
+                        <div class="agent-dot" style="background: #43E97B;"></div>
+                        <div class="agent-info">
+                            <span class="agent-name">Discharge</span>
+                            <span class="agent-role">Billing & Process</span>
+                        </div>
+                        <div class="agent-status"></div>
+                    </div>
+                    <div class="agent-card" data-agent="followup">
+                        <div class="agent-dot" style="background: #F8D800;"></div>
+                        <div class="agent-info">
+                            <span class="agent-name">Follow-up</span>
+                            <span class="agent-role">Post-care & Recovery</span>
+                        </div>
+                        <div class="agent-status"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>ℹ️ How it works</h3>
+                <p class="sidebar-desc">Your question is analyzed by a <strong>Supervisor Agent</strong> that routes it to the most relevant specialist. Each agent has deep knowledge about its domain.</p>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="btn-new-chat" id="btnNewChat" onclick="resetChat()">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    New Conversation
+                </button>
+                <p class="disclaimer">Powered by LangChain + LangGraph + GPT-4o-mini</p>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <!-- Top Bar -->
+            <header class="chat-header">
+                <button class="btn-toggle-sidebar" id="btnToggleSidebar" onclick="toggleSidebar()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <div class="header-info">
+                    <h2>Hospital Preparation Assistant</h2>
+                    <div class="header-status">
+                        <div class="status-dot online"></div>
+                        <span>5 agents ready</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-icon" title="Clear chat" onclick="resetChat()">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                            <path d="M3 5h12M6 5V3.5A1.5 1.5 0 017.5 2h3A1.5 1.5 0 0112 3.5V5m1.5 0v9.5a1.5 1.5 0 01-1.5 1.5H6a1.5 1.5 0 01-1.5-1.5V5h9z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="chatMessages">
+                <!-- Welcome Screen -->
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-icon">
+                        <div class="pulse-ring"></div>
+                        <div class="welcome-cross">
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                                <rect x="8" y="18" width="32" height="12" rx="3" fill="url(#grad1)"/>
+                                <rect x="18" y="8" width="12" height="32" rx="3" fill="url(#grad1)"/>
+                                <defs>
+                                    <linearGradient id="grad1" x1="0" y1="0" x2="48" y2="48">
+                                        <stop offset="0%" stop-color="#6C63FF"/>
+                                        <stop offset="100%" stop-color="#FF6584"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                    </div>
+                    <h2>Welcome to MedPrep AI</h2>
+                    <p>I'm your multi-agent hospital preparation assistant. Ask me anything about getting ready for a hospital visit.</p>
+                    
+                    <div class="suggestion-grid" id="suggestionGrid">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="chat-input-wrapper">
+                <div class="chat-input-container">
+                    <div class="input-glow"></div>
+                    <textarea 
+                        id="chatInput" 
+                        placeholder="Ask about hospital admission, surgery prep, discharge, or follow-ups..."
+                        rows="1"
+                        maxlength="2000"
+                    ></textarea>
+                    <button class="btn-send" id="btnSend" onclick="sendMessage()" disabled>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M3 10l7-7m0 0l7 7m-7-7v14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-45 10 10) translate(2, -1)"/>
+                        </svg>
+                    </button>
+                </div>
+                <p class="input-hint">Press Enter to send · Shift+Enter for new line</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
